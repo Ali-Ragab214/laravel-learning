@@ -36,7 +36,7 @@ return view('create');
 
     $products = json_decode(file_get_contents($path), true);
 
-   
+
     $products[] = [
         "id" => count($products) + 1,
         "name" => $request->name,
@@ -48,6 +48,8 @@ return view('create');
         "image" => $request->image,
         "created_at" => now()->toDateString()
     ];
+
+    
 
     file_put_contents($path, json_encode($products, JSON_PRETTY_PRINT));
 
