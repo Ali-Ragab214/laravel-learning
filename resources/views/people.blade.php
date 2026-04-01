@@ -46,8 +46,18 @@
                                         <td>{{ $person->created_at->format('M d, Y') }}</td>
                                         <td>
                                             <a href="#" class="btn btn-sm btn-warning">Edit</a>
-                                            <a href="#" class="btn btn-sm btn-danger">Delete</a>
-                                        </td>
+<form action="{{ route('persons.destroy', $person->person_id) }}"
+      method="POST"
+      style="display:inline-block;">
+
+    @csrf
+    @method('DELETE')
+    <button type="submit"
+            class="btn btn-sm btn-danger"
+            onclick="return confirm('Are you sure you want to delete this employee?')">
+        Delete
+    </button>
+</form>                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>

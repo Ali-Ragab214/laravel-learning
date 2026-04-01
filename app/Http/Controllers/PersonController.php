@@ -51,7 +51,8 @@ class PersonController extends Controller
      */
     public function show(person $person)
     {
-        //
+        return view('showPerson', compact('person'));
+
     }
 
     /**
@@ -59,7 +60,8 @@ class PersonController extends Controller
      */
     public function edit(person $person)
     {
-        //
+        return view('editPerson', compact('person'));
+
     }
 
     /**
@@ -67,7 +69,21 @@ class PersonController extends Controller
      */
     public function update(Request $request, person $person)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|min:4|max:20|string',
+            'age' => 'required|integer|min:18|max:100',
+            'salary' => 'required|numeric|min:0',
+            'adress' => 'required|string|min:5',
+            'email' => 'required|email|unique:people,email,' . $person->person_id . '|regex:/^[a-zA-Z0-9._%+-]+@gmail\.com$/',
+            'password' => 'required|string|min:8|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).+$/'
+        ]);
+
+        $validated['password'] = bcrypt($validated['password']);
+
+        $person->update($validated);
+
+
+        return redirect()->route('persons.index')->with('success', 'Employee updated successfully!');
     }
 
     /**
@@ -75,6 +91,20 @@ class PersonController extends Controller
      */
     public function destroy(person $person)
     {
-        //
+        $person->delete();
+
+    return redirect()
+        ->route('persons.index')
+        ->with('success', 'Employee deleted successfully!');
+
     }
 }
+
+//persons.index -> to show all people
+//persons.create -> to show form to create new person
+//persons.store -> to save new person
+//persons.show -> to show details of a person
+//persons.edit -> to show form to edit a person
+//persons.update -> to update a person
+//persons.destroy -> to delete a person
+//write those in url in 

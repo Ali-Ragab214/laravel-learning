@@ -75,7 +75,7 @@
 
                     <div class="mb-3">
                         <label class="form-label">Email</label>
-                        <input type="email" name="email" class="form-control @error('email') is-invalid @enderror"
+                        <input type="text" name="email" class="form-control @error('email') is-invalid @enderror"
                             placeholder="Enter email (e.g., example@gmail.com)" value="{{ old('email') }}">
                         @error('email')
                             <div class="invalid-feedback d-block">{{ $message }}</div>

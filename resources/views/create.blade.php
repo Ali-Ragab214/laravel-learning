@@ -13,7 +13,7 @@
         </div>
 
         <div class="card-body">
-            <form action="{{ url('products.store') }}" method="POST">
+            <form action="{{ route('products.store') }}" method="POST">
                 @csrf
 
                 <div class="mb-3">
