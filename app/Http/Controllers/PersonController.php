@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\person;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+
 use Symfony\Polyfill\Intl\Idn\Resources\unidata\Regex;
 
 class PersonController extends Controller
@@ -13,6 +15,10 @@ class PersonController extends Controller
      */
     public function index()
     {
+    if(!Gate::allows('admin'))
+     {
+     abort(403, 'Unauthorized');
+     }
         $people = person::all();
         return view('people', compact('people'));
     }
@@ -107,4 +113,4 @@ class PersonController extends Controller
 //persons.edit -> to show form to edit a person
 //persons.update -> to update a person
 //persons.destroy -> to delete a person
-//write those in url in 
+//write those in url in

@@ -4,20 +4,29 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOrderRequest;
 use App\Models\Order;
+use App\Models\OrderItem;
 use Illuminate\Http\Request;
-
 class OrderController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $orders = Order::all();
-        return view('orders', compact('orders'));
+    //to display all orders write
+ public function index()
+{
+
+      //with to make eager loading for items relationship and paginate to show 6 orders per page
+      //paginate method will automatically handle the pagination links and data for us
+    $orders = Order::with('items')->paginate(6);
+    return view('orders', compact('orders'));
+            //if the user is not admin it will return 403 error and show unauthorized message
 
 
-    }
+
+    //simple paginate is used when we don't need to show the total number of pages and we just want to show next and previous links
+    // $orders = Order::with('items')->simplePaginate(6);
+    // return view('orders', compact('orders'));
+}
 
     /**
      * Show the form for creating a new resource.
@@ -42,7 +51,8 @@ class OrderController extends Controller
      */
     public function show(Order $order)
     {
-        
+        $order->load('items'); // Load items relationship
+        return view('show_order', compact('order'));
     }
 
     /**

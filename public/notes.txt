@@ -1,0 +1,2 @@
+there are two ways in laravel to make Authorization :
+1-

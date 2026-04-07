@@ -15,6 +15,8 @@ class OrderFactory extends Factory
      *
      * @return array<string, mixed>
      */
+    //in definition method we will generate fake data for our orders table
+    //this fake data
     public function definition(): array
     {
         return [

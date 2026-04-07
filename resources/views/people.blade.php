@@ -49,14 +49,16 @@
 <form action="{{ route('persons.destroy', $person->person_id) }}"
       method="POST"
       style="display:inline-block;">
-
     @csrf
+    @can('admin')
+
     @method('DELETE')
     <button type="submit"
             class="btn btn-sm btn-danger"
             onclick="return confirm('Are you sure you want to delete this employee?')">
         Delete
     </button>
+    @endcan
 </form>                                        </td>
                                     </tr>
                                 @endforeach
